@@ -1,0 +1,63 @@
+{
+  "name": "postwharf-ai-sdk",
+  "version": "0.1.0",
+  "description": "PostWharf tools for the Vercel AI SDK: let an agent publish one post to Instagram, TikTok, X, LinkedIn, YouTube, Facebook, Threads, Pinterest, Bluesky and Telegram, and read back a delivery receipt per network.",
+  "keywords": [
+    "ai-sdk",
+    "vercel-ai",
+    "vercel-ai-sdk",
+    "ai",
+    "tools",
+    "agents",
+    "ai-agents",
+    "social-media",
+    "social-media-api",
+    "scheduling",
+    "postwharf"
+  ],
+  "homepage": "https://postwharf.com/developers",
+  "bugs": {
+    "url": "https://github.com/rarora2026-gif/postwharf-ai-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rarora2026-gif/postwharf-ai-sdk.git"
+  },
+  "license": "MIT",
+  "author": "PostWharf (https://postwharf.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run typecheck && node --test test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "ai": "^7.0.0",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "ai": "^7.1.4",
+    "typescript": "^6.0.3",
+    "zod": "^4.6.7"
+  }
+}
