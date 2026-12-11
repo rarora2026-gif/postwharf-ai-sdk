@@ -55,7 +55,7 @@ export function createClient(options: PostWharfToolsOptions = {}): Client {
   const base = (options.baseUrl ?? env('POSTWHARF_API_BASE') ?? DEFAULT_BASE_URL).trim().replace(/\/+$/, '');
   const doFetch = options.fetch ?? globalThis.fetch;
   if (typeof doFetch !== 'function')
-    throw new Error('postwharf-ai-sdk needs fetch. Use Node 18 or later, or pass { fetch }.');
+    throw new Error('postwharf-ai-sdk needs fetch. Use Node 22 or later, or pass { fetch }.');
 
   return {
     async call(method, path, init = {}) {

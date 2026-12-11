@@ -10,7 +10,7 @@ Each tool calls the [PostWharf REST API](https://postwharf.com/docs/api/referenc
 npm install postwharf-ai-sdk ai zod
 ```
 
-You need AI SDK 7 (`ai@^7`) and zod 4.
+You need AI SDK 7 (`ai@^7`), zod 4 and Node 22 or later, which is what AI SDK 7 itself requires.
 
 ## Set your key
 
